@@ -8,6 +8,9 @@ const schema = new mongoose.Schema({
   repository: { type: String, required: true },
   stack: { type: [String], required: true },
   active: { type: Boolean, default: true },
+  featured: { type: Boolean, default: false },
+  category: { type: String },
+  order: { type: Number },
 });
 
 export type Project = Omit<InferSchemaType<typeof schema>, 'stack'> & {

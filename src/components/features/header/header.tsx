@@ -2,53 +2,121 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React from 'react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ThemeToggle } from '@/components/features/header/theme-toggle';
 import { MenuButton } from '@/components/features/header/menu-button';
+
+const links = [
+  { href: '/', label: 'Profile' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/skills', label: 'Skills' },
+  { href: '/resources', label: 'Resources' },
+];
 
 export const Header = () => {
   const pathname = usePathname();
   const [show, setShow] = React.useState<boolean>(false);
-
-  const links = [
-    { href: '/', label: 'Home' },
-    { href: '/skills', label: 'Skills' },
-    { href: '/projects', label: 'Projects' },
-    { href: '/resources', label: 'Resources' },
-  ];
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
-    <header className='flex sticky bg-background z-50 top-0 justify-between min-h-24 items-center px-2'>
-      <h1 className='font-bold text-2xl lg:text-3xl text-blue-500 max-w-10 sm:max-w-none'>
-        <Link href='/'>Matias Gimenez</Link>
-      </h1>
-      <nav>
-        <MenuButton show={show} setShow={setShow} />
-        <ul
-          className={`${
-            show
-              ? 'fixed right-0 px-10 pb-4 rounded-md top-20 py-2 h-full gap-4'
-              : 'hidden'
-          } bg-background z-50 md:p-0 flex flex-col gap-4 border border-blue-500 border-t-0 border-r-0 rounded-t-none md:border-0 md:gap-6 font-medium text-lg md:relative md:flex-row md:flex md:top-0 md:right-0`}
-        >
-          {links.map(({ href, label }) => {
-            return (
-              <li
-                key={href}
-                className={`text-right md:text-center ${
-                  pathname === href && 'text-blue-500 font-bold'
-                }`}
-              >
-                <Link href={href} onClick={() => setShow(false)}>
-                  {label}
-                </Link>
-              </li>
-            );
-          })}
-          <li className='text-right md:text-center md:mt-1'>
+    <header className='sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm'>
+      <motion.div
+        style={{ scaleX }}
+        className='fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-primary'
+      />
+      <div className='flex min-h-20 items-center justify-between'>
+        <h1 className='font-serif text-2xl font-semibold tracking-tight text-foreground lg:text-3xl'>
+          <Link
+            href='/'
+            onClick={() => setShow(false)}
+            className='transition-colors hover:text-primary'
+          >
+            Matias Gimenez
+          </Link>
+        </h1>
+
+        <nav className='flex items-center gap-2'>
+          <ul className='hidden items-center gap-7 text-sm font-medium md:flex'>
+            {links.map(({ href, label }) => {
+              const isActive = pathname === href;
+              return (
+                <li key={href} className='relative py-1'>
+                  <Link
+                    href={href}
+                    className={`transition-colors hover:text-foreground ${
+                      isActive
+                        ? 'font-semibold text-primary'
+                        : 'text-muted-foreground'
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                  {isActive && (
+                    <motion.span
+                      layoutId='nav-underline'
+                      className='absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-primary'
+                      transition={{
+                        type: 'spring',
+                        stiffness: 380,
+                        damping: 32,
+                      }}
+                    />
+                  )}
+                </li>
+              );
+            })}
+            <li>
+              <ThemeToggle />
+            </li>
+          </ul>
+
+          <div className='flex items-center gap-1 md:hidden'>
             <ThemeToggle />
-          </li>
-        </ul>
-      </nav>
+            <MenuButton show={show} setShow={setShow} />
+          </div>
+        </nav>
+      </div>
+
+      <AnimatePresence>
+        {show && (
+          <motion.nav
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className='overflow-hidden border-t border-border md:hidden'
+          >
+            <ul className='flex flex-col divide-y divide-border py-2'>
+              {links.map(({ href, label }) => {
+                const isActive = pathname === href;
+                return (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      onClick={() => setShow(false)}
+                      className={`flex items-center justify-between py-3.5 text-base font-medium transition-colors ${
+                        isActive
+                          ? 'text-primary'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      <span>{label}</span>
+                      {isActive && (
+                        <span className='h-1.5 w-1.5 rounded-full bg-primary' />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

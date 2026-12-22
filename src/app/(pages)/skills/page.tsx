@@ -1,5 +1,4 @@
 import React from 'react';
-import { ParticlesEffect } from '@/components/features/shared/particles';
 import { SkillSection } from '@/components/features/skills/skills-section';
 import { getSkillsByCategory } from '@/lib/queries/skills';
 
@@ -7,22 +6,17 @@ export default async function Page() {
   const { frontend, backend, devops } = await getSkillsByCategory();
 
   return (
-    <section className='grow max-w-5xl pt-4'>
-      <ParticlesEffect />
-      <section className='mb-6'>
-        <h2 className='text-2xl md:text-3xl font-bold mb-4'>
-          My <span className='text-sky-500'>Tech Stack</span>
-        </h2>
-        <p className='text-lg mb-4'>
-          Here, I want to share the skills I have developed in my journey as a
-          software developer.
+    <section className='grow py-10 md:py-14'>
+      <section className='mb-8 max-w-2xl'>
+        <p className='mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary'>
+          Capabilities
         </p>
-        <p className='text-lg'>
-          With a strong commitment to learning and growth, I am
-          <span className='text-sky-500 font-semibold mx-1'>
-            constantly building on my expertise
-          </span>
-          to stay current in the fast-evolving world of technology.
+        <h2 className='font-serif text-4xl font-normal tracking-tight text-foreground'>
+          Tech Stack
+        </h2>
+        <p className='mt-3 text-base leading-relaxed text-muted-foreground'>
+          Tools and technologies I use to build backend services, AI workflows,
+          and developer tooling.
         </p>
       </section>
 

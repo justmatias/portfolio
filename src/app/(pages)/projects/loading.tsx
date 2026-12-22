@@ -1,17 +1,26 @@
 export default function Loading() {
   return (
-    <section className='grow max-w-5xl pt-4 animate-pulse'>
-      <div className='h-8 bg-muted rounded w-32 mb-4' />
-      <div className='h-4 bg-muted rounded w-full mb-2' />
-      <div className='h-4 bg-muted rounded w-3/4 mb-8' />
-      <div className='flex gap-4 flex-wrap'>
-        {[...Array(3)].map((_, i) => (
-          <div
-            key={i}
-            className='w-4/5 min-w-72 sm:w-1/3 sm:min-w-96 h-80 bg-muted rounded-lg'
-          />
+    <div className='animate-pulse py-10 md:py-14'>
+      <div className='mb-8 max-w-2xl space-y-3'>
+        <div className='h-3 w-28 rounded bg-muted' />
+        <div className='h-10 w-44 rounded bg-muted' />
+        <div className='h-4 w-full max-w-lg rounded bg-muted' />
+      </div>
+      <div className='mb-8 flex gap-2'>
+        {[1, 2, 3].map((i) => (
+          <div key={i} className='h-7 w-20 rounded-full bg-muted' />
         ))}
       </div>
-    </section>
+      <div className='mb-10 h-52 rounded-lg border border-border bg-card' />
+      <div className='grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2'>
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className='space-y-3 border-t border-border pt-5'>
+            <div className='h-6 w-36 rounded bg-muted' />
+            <div className='h-4 w-full rounded bg-muted' />
+            <div className='h-4 w-4/5 rounded bg-muted' />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

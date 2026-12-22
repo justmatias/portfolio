@@ -52,7 +52,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['Inter var'],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
       },
       borderRadius: {
         lg: 'var(--radius)',
