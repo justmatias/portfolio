@@ -13,7 +13,7 @@ export default function Error({
         Failed to load skills
       </h2>
       <p className='text-muted-foreground'>{error.message}</p>
-      <button onClick={reset} className='w-fit text-sky-500 underline'>
+      <button onClick={reset} className='w-fit text-primary underline'>
         Try again
       </button>
     </section>

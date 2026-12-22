@@ -1,44 +1,56 @@
 import React from 'react';
-import { ParticlesEffect } from '@/components/features/shared/particles';
-import { ProjectCard } from '@/components/features/projects/project-card';
+import { ProjectsGrid } from '@/components/features/projects/projects-grid';
 import { getProjects } from '@/lib/queries/projects';
 
 export default async function Page() {
   const projects = await getProjects();
+  const activeProjects = projects
+    .filter((p) => p.active)
+    .sort((a, b) => {
+      if (Boolean(a.featured) !== Boolean(b.featured)) {
+        return a.featured ? -1 : 1;
+      }
+      return (a.order ?? 999) - (b.order ?? 999);
+    })
+    .map(
+      ({
+        name,
+        description,
+        demo,
+        repository,
+        stack,
+        category,
+        featured,
+        order,
+      }) => ({
+        name,
+        description,
+        demo: demo ?? null,
+        repository,
+        stack,
+        category: category ?? null,
+        featured: Boolean(featured),
+        order: order ?? null,
+      })
+    );
 
   return (
-    <>
-      <section className='grow max-w-5xl pt-4'>
-        <ParticlesEffect />
-        <h2 className='text-2xl md:text-3xl font-bold drop-shadow-lg mb-4 md:pr-3'>
+    <div className='py-10 md:py-14'>
+      <section className='mb-8 max-w-2xl'>
+        <p className='mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary'>
+          Selected Work
+        </p>
+        <h2 className='font-serif text-4xl font-normal tracking-tight text-foreground'>
           Projects
         </h2>
-        <p className='text-lg pb-2 md:pr-3'>
-          In this section, you will find a collection of projects I have worked
-          on, each representing a unique challenge that helped me{' '}
-          <span className='text-sky-500 font-semibold'>
-            sharpen my skills and expand my abilities.
-          </span>
-        </p>
-        <p className='text-lg pb-2 md:pr-3'>
-          For each project, there&apos;s a link to a live demo and another to
-          the code repository.
+        <p className='mt-3 text-base leading-relaxed text-muted-foreground'>
+          A curated collection of backend libraries, developer tools, and AI
+          experiments. Each entry links to its source repository and live
+          documentation or deployment when available.
         </p>
       </section>
-      <section className='flex justify-center md:justify-normal gap-4 w-full flex-wrap my-4'>
-        {projects
-          .filter((p) => p.active)
-          .map(({ name, description, demo, repository, stack }) => (
-            <ProjectCard
-              key={name}
-              name={name}
-              description={description}
-              demo={demo}
-              repository={repository}
-              stack={stack}
-            />
-          ))}
-      </section>
-    </>
+
+      <ProjectsGrid projects={activeProjects} />
+    </div>
   );
 }

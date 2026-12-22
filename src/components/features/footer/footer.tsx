@@ -32,63 +32,68 @@ const quotes = [
 
 export const Footer = () => {
   return (
-    <footer className='w-full mt-8 px-2 bg-background'>
-      <section className='text-lg w-full max-w-5xl bg-background'>
-        <p className='py-1 bg-background'>
-          I&apos;m currently pursuing a{' '}
-          <span className='font-semibold text-sky-500'>
-            Bachelor&apos;s degree in Artificial Intelligence
-          </span>{' '}
-          in Argentina, while building my career in software development.
-        </p>
-        <p className='py-1 bg-background'>
-          My current role has been a catalyst for both{' '}
-          <span className='font-semibold text-sky-500'>
-            professional and personal growth
-          </span>
-          {' '}&mdash; allowing me to deepen my understanding of modern
-          technologies and engineering practices, building on a solid
-          foundation from previous experience.
-        </p>
-        <p className='py-1 bg-background'>
-          I thrive on{' '}
-          <span className='font-semibold text-sky-500'>
-            contributing to real-world projects
-          </span>
-          , sharpening my problem-solving and technical skills while{' '}
-          <span className='font-semibold text-sky-500'>
-            collaborating with cross-functional teams{' '}
-          </span>
-          to deliver meaningful results.
-        </p>
+    <footer className='mt-auto border-t border-border pt-10'>
+      <section className='grid grid-cols-1 gap-8 md:grid-cols-[1.3fr_1fr] md:items-center'>
+        <div className='space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base'>
+          <p>
+            I&apos;m currently pursuing a{' '}
+            <span className='font-medium text-foreground'>
+              Bachelor&apos;s degree in Information Systems
+            </span>{' '}
+            in Argentina, after graduating as a Programmer Analyst.
+          </p>
+          <p>
+            My work focuses on{' '}
+            <span className='font-medium text-foreground'>
+              Python backend engineering, AI services, and developer tooling
+            </span>{' '}
+            - building maintainable systems and collaborating across teams to
+            ship real-world software.
+          </p>
+        </div>
+
+        <Carousel className='mx-auto w-10/12 max-w-md'>
+          <CarouselContent>
+            {quotes.map(({ quote, author }) => (
+              <CarouselItem key={quote}>
+                <Card className='border-border bg-card/60'>
+                  <CardContent className='flex min-h-28 flex-col justify-center p-5'>
+                    <blockquote className='border-l-2 border-primary pl-3.5 font-serif text-sm italic text-foreground'>
+                      <p>&ldquo;{quote}&rdquo;</p>
+                      <footer className='mt-2 font-sans text-xs not-italic text-muted-foreground'>
+                        - {author}
+                      </footer>
+                    </blockquote>
+                  </CardContent>
+                </Card>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className='-left-9' />
+          <CarouselNext className='-right-9' />
+        </Carousel>
       </section>
-      <Carousel className='m-auto my-12 w-9/12 md:w-full max-w-xl bg-background'>
-        <CarouselContent className='w-full m-auto'>
-          {quotes.map(({ quote, author }) => (
-            <CarouselItem className='w-full pl-0' key={quote}>
-              <Card className='w-full h-28 flex items-center justify-center bg-transparent'>
-                <CardContent className='flex items-center aspect-square justify-center p-4'>
-                  <blockquote className='text-sm font-medium text-sky-500 text-center'>
-                    <p className='py-1 italic font-medium'>{quote}</p>
-                    <p className='py-1 font-sm font-light text-foreground'>
-                      {author}
-                    </p>
-                  </blockquote>
-                </CardContent>
-              </Card>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious className='-left-10 md:-left-12' />
-        <CarouselNext className='-right-10 md:-right-12' />
-      </Carousel>
-      <section className='border-t min-h-16 mt-8 flex gap-4 items-center justify-center'>
-        <Link href='https://github.com/justmatias' target='_blank'>
-          <GitHubLogoIcon className='w-6 h-6' />
-        </Link>
-        <Link href='https://www.linkedin.com/in/matiagimenez/' target='_blank'>
-          <LinkedInLogoIcon className='w-6 h-6 text-blue-500' />
-        </Link>
+
+      <section className='mt-10 flex min-h-16 items-center justify-between border-t border-border text-xs text-muted-foreground'>
+        <span>Matias Gimenez</span>
+        <div className='flex items-center gap-4'>
+          <Link
+            href='https://github.com/justmatias'
+            target='_blank'
+            aria-label='GitHub'
+            className='transition-colors hover:text-primary'
+          >
+            <GitHubLogoIcon className='h-5 w-5' />
+          </Link>
+          <Link
+            href='https://www.linkedin.com/in/matiagimenez/'
+            target='_blank'
+            aria-label='LinkedIn'
+            className='transition-colors hover:text-primary'
+          >
+            <LinkedInLogoIcon className='h-5 w-5' />
+          </Link>
+        </div>
       </section>
     </footer>
   );

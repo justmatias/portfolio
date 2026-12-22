@@ -1,12 +1,19 @@
 export default function Loading() {
   return (
-    <section className='grow max-w-5xl pt-4 animate-pulse'>
-      <div className='h-8 bg-muted rounded w-56 mb-4' />
-      <div className='h-4 bg-muted rounded w-full mb-2' />
-      <div className='h-4 bg-muted rounded w-2/3 mb-8' />
-      {[...Array(5)].map((_, i) => (
-        <div key={i} className='h-12 bg-muted rounded mb-4' />
-      ))}
-    </section>
+    <div className='animate-pulse py-10 md:py-14'>
+      <div className='mb-10 max-w-2xl space-y-3'>
+        <div className='h-3 w-36 rounded bg-muted' />
+        <div className='h-10 w-64 rounded bg-muted' />
+        <div className='h-4 w-full max-w-lg rounded bg-muted' />
+      </div>
+      <div className='space-y-6 border-t border-border py-8'>
+        {[1, 2, 3, 4].map((i) => (
+          <div key={i} className='space-y-2 border-b border-border pb-4'>
+            <div className='h-5 w-56 rounded bg-muted' />
+            <div className='h-4 w-full max-w-xl rounded bg-muted' />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

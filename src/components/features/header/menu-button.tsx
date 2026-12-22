@@ -7,21 +7,20 @@ interface MenuButtonProps {
 }
 
 export const MenuButton: React.FC<MenuButtonProps> = ({ show, setShow }) => {
-  if (show) {
-    return (
-      <Button
-        className='md:hidden text-blue-500'
-        onClick={() => setShow(false)}
-        variant='ghost'
-      >
-        <Cross2Icon />
-      </Button>
-    );
-  }
-
   return (
-    <Button className='md:hidden' onClick={() => setShow(true)} variant='ghost'>
-      <HamburgerMenuIcon />
+    <Button
+      className={show ? 'text-primary md:hidden' : 'text-foreground md:hidden'}
+      onClick={() => setShow((prev) => !prev)}
+      variant='ghost'
+      size='icon'
+      aria-label={show ? 'Close menu' : 'Open menu'}
+      aria-expanded={show}
+    >
+      {show ? (
+        <Cross2Icon className='h-5 w-5' />
+      ) : (
+        <HamburgerMenuIcon className='h-5 w-5' />
+      )}
     </Button>
   );
 };
