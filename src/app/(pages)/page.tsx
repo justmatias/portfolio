@@ -6,16 +6,19 @@ import {
   LinkedInLogoIcon,
 } from '@radix-ui/react-icons';
 import { buttonVariants } from '@/components/ui/button';
+import { LatestPosts } from '@/components/features/home/latest-posts';
 import { WorkExperienceList } from '@/components/features/home/work-experience-list';
 import { ProjectCard } from '@/components/features/projects/project-card';
 import { avatar } from '@/assets/images';
 import { getExperience } from '@/lib/queries/experience';
+import { getPosts } from '@/lib/queries/posts';
 import { getProjects } from '@/lib/queries/projects';
 
 export default async function Home() {
-  const [experiences, projects] = await Promise.all([
+  const [experiences, projects, posts] = await Promise.all([
     getExperience(),
     getProjects(),
+    getPosts(),
   ]);
 
   const highlightedProjects = projects
@@ -139,6 +142,8 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      {posts.length > 0 && <LatestPosts posts={posts.slice(0, 3)} />}
 
       <WorkExperienceList experiences={experiences} />
     </>

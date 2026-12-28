@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import React from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ThemeToggle } from '@/components/features/header/theme-toggle';
+import { BLOG_URL } from '@/lib/constants';
 import { MenuButton } from '@/components/features/header/menu-button';
 
 const links = [
@@ -11,6 +12,7 @@ const links = [
   { href: '/projects', label: 'Projects' },
   { href: '/skills', label: 'Skills' },
   { href: '/resources', label: 'Resources' },
+  { href: BLOG_URL, label: 'Blog', external: true },
 ];
 
 export const Header = () => {
@@ -42,12 +44,13 @@ export const Header = () => {
 
         <nav className='flex items-center gap-2'>
           <ul className='hidden items-center gap-7 text-sm font-medium md:flex'>
-            {links.map(({ href, label }) => {
+            {links.map(({ href, label, external }) => {
               const isActive = pathname === href;
               return (
                 <li key={href} className='relative py-1'>
                   <Link
                     href={href}
+                    target={external ? '_blank' : undefined}
                     className={`transition-colors hover:text-foreground ${
                       isActive
                         ? 'font-semibold text-primary'
@@ -92,12 +95,13 @@ export const Header = () => {
             className='overflow-hidden border-t border-border md:hidden'
           >
             <ul className='flex flex-col divide-y divide-border py-2'>
-              {links.map(({ href, label }) => {
+              {links.map(({ href, label, external }) => {
                 const isActive = pathname === href;
                 return (
                   <li key={href}>
                     <Link
                       href={href}
+                      target={external ? '_blank' : undefined}
                       onClick={() => setShow(false)}
                       className={`flex items-center justify-between py-3.5 text-base font-medium transition-colors ${
                         isActive
